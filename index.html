@@ -352,6 +352,40 @@
         padding: 12px;
       }
 
+      /* Live-site thumbnail: a real page rendered at desktop width and scaled
+         down to fit the card, cropped to the slot, and non-interactive. */
+      .site-preview {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        border-radius: 8px;
+        border: 1px solid var(--color-divider);
+        background: rgba(233, 233, 237, 0.03);
+        overflow: hidden;
+      }
+      .site-preview iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1280px;
+        height: 960px;
+        border: 0;
+        transform-origin: top left;
+        transform: scale(calc(var(--pw, 200) / 1280));
+        pointer-events: none;
+      }
+
+      /* Static screenshot thumbnail for sites that can't be framed. */
+      .card-shot {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        object-position: top center;
+        border-radius: 8px;
+        border: 1px solid var(--color-divider);
+        background: rgba(233, 233, 237, 0.03);
+      }
+
       /* ---------- contact ---------- */
       .contact-sub {
         font-size: 14px;
@@ -426,7 +460,9 @@
         .card.secondary {
           grid-template-columns: 1fr;
         }
-        .img-slot {
+        .img-slot,
+        .site-preview,
+        .card-shot {
           order: -1;
           aspect-ratio: 16/9;
         }
@@ -450,8 +486,8 @@
           <h1>Damilola Oyeleke</h1>
           <h2>Software Engineer</h2>
           <p class="sidebar-intro">
-            I build health and fintech software that runs inside real hospitals
-            and real businesses, across web, mobile and backend.
+            I build software that runs inside real businesses and in people's
+            hands, across web, mobile and backend.
           </p>
 
           <nav class="sidenav" aria-label="Section navigation">
@@ -535,12 +571,11 @@
             </p>
             <p>
               Currently, I'm a Senior Software Engineer at Interswitch
-              Group, where I lead mobile and EMR engineering for Eclat
-              Health. I own the APIs behind both the clinical and patient
-              clients and direct the team building electronic medical
-              records and telemedicine tools, where correctness
-              and offline reliability matter far more than novelty, since
-              real patient care runs on top of it.
+              Group, leading mobile and EMR engineering for Eclat Health. I
+              own the APIs behind the clinical and patient clients and the
+              team building electronic medical records and telemedicine
+              tools — where correctness and offline reliability matter more
+              than novelty, because real patient care runs on top of it.
             </p>
             <p>
               Before that, I spent two years on the same team as a contract
@@ -554,8 +589,7 @@
               in my documentation and pull request descriptions.
             </p>
             <p>
-              Outside of work, I'm usually somewhere in the world of art:
-              film, gaming, books, music and poetry.
+              Outside of engineering, I spend much of my time exploring other creative worlds: film, games, literature, music and poetry.
             </p>
           </div>
           <div class="stack-grid">
@@ -687,7 +721,7 @@
               </div>
               <div class="card-links">
                 <a
-                  href="https://smarthealth.eclathealthcare.com"
+                  href="https://smarthealth.interswitchgroup.com/"
                   target="_blank"
                   rel="noreferrer"
                   >Live platform ↗</a
@@ -700,97 +734,57 @@
                 >
               </div>
             </div>
-            <div class="img-slot">Smarthealth screenshot</div>
+            <img
+              class="card-shot"
+              src="assets/img/smarthealth.interswitchgroup.com_.png"
+              alt="Smarthealth EMR dashboard"
+              loading="lazy"
+            />
           </article>
 
           <article class="card secondary reveal">
             <div>
               <span class="card-kicker">Web app</span>
-              <h4>Xpostudy</h4>
+              <h4>SpendWrapped</h4>
               <p class="desc">
-                Past-question archive and e-voting platform built for my
-                university.
+                A Spotify-Wrapped-style year in review for your food-delivery
+                habit. It scans your Gmail receipts and tallies what you
+                spent, month by month, then hands you a verdict.
               </p>
               <p class="hard-part">
-                <span class="label">Hard part —</span> Real-time vote tallying
-                over Socket.IO that stayed accurate under concurrent submissions
-                during peak election-day traffic.
+                <span class="label">Hard part —</span> Getting one reliable
+                total out of receipts that arrive through different payment
+                providers, each with its own email format, while scanning a
+                whole year of Gmail within its rate limits.
               </p>
               <div class="tag-row">
                 <span class="tag tag-outline">React</span>
-                <span class="tag tag-outline">Node.js</span>
-                <span class="tag tag-outline">Socket.IO</span>
-                <span class="tag tag-outline">MongoDB</span>
-              </div>
-              <div class="card-links">
-                <a
-                  href="https://hammerhead-app-sqr5k.ondigitalocean.app/"
-                  target="_blank"
-                  rel="noreferrer"
-                  >Live site ↗</a
-                >
-              </div>
-            </div>
-            <div class="img-slot">Xpostudy screenshot</div>
-          </article>
-
-          <article class="card secondary reveal">
-            <div>
-              <span class="card-kicker">Marketplace</span>
-              <h4>Kenya Safari Wedding</h4>
-              <p class="desc">
-                Two-sided marketplace for couples and wedding vendors in Kenya.
-              </p>
-              <p class="hard-part">
-                <span class="label">Hard part —</span> Modeling vendor
-                availability and bookings so couples and vendors never doubly
-                commit to the same date.
-              </p>
-              <div class="tag-row">
-                <span class="tag tag-outline">React</span>
-                <span class="tag tag-outline">Node.js</span>
+                <span class="tag tag-outline">Express</span>
+                <span class="tag tag-outline">Gmail API</span>
                 <span class="tag tag-outline">MySQL</span>
               </div>
               <div class="card-links">
                 <a
-                  href="https://kenyasafariwedding.com/"
+                  href="https://spendwrapped.eccentricity.dev"
                   target="_blank"
                   rel="noreferrer"
-                  >Live site ↗</a
+                  >Live app ↗</a
                 >
               </div>
             </div>
-            <div class="img-slot">Kenya Safari Wedding screenshot</div>
+            <div class="site-preview" aria-hidden="true">
+              <iframe
+                src="https://spendwrapped.eccentricity.dev"
+                title="SpendWrapped live preview"
+                loading="lazy"
+                tabindex="-1"
+                sandbox="allow-scripts allow-same-origin"
+                scrolling="no"
+              ></iframe>
+            </div>
           </article>
 
-          <article class="card secondary reveal">
-            <div>
-              <span class="card-kicker">Media site</span>
-              <h4>Don Crucifixto Entertainment</h4>
-              <p class="desc">
-                Site for a US media company spanning talent management, film and
-                photography.
-              </p>
-              <p class="hard-part">
-                <span class="label">Hard part —</span> A PHP admin layer feeding
-                a React front end, so the media team could publish updates
-                without touching code.
-              </p>
-              <div class="tag-row">
-                <span class="tag tag-outline">React</span>
-                <span class="tag tag-outline">PHP</span>
-              </div>
-              <div class="card-links">
-                <a
-                  href="https://doncrucifixto.com/"
-                  target="_blank"
-                  rel="noreferrer"
-                  >Live site ↗</a
-                >
-              </div>
-            </div>
-            <div class="img-slot">Don Crucifixto screenshot</div>
-          </article>
+          
         </section>
 
         <section id="contact" style="margin-bottom: 0">
@@ -854,6 +848,13 @@
         { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
       );
       revealEls.forEach((el) => io.observe(el));
+
+      // Keep live-site previews scaled to their current rendered width.
+      document.querySelectorAll(".site-preview").forEach((el) => {
+        const sync = () => el.style.setProperty("--pw", el.clientWidth);
+        sync();
+        new ResizeObserver(sync).observe(el);
+      });
     </script>
   </body>
 </html>
